@@ -1,0 +1,107 @@
+# ============================================
+# Sentiment Analysis Tool - Configuration
+# Author: Aaditya Hriday
+# ============================================
+
+app:
+  name: "SentimentAnalysisTool"
+  version: "1.0.0"
+  author: "Aaditya Hriday"
+
+data:
+  raw_data_path: "data/raw/tweets.csv"
+  processed_data_path: "data/processed/processed_tweets.csv"
+  text_column: "text"
+  target_column: "sentiment"
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 42
+  min_samples: 1000
+  max_samples: null
+
+preprocessing:
+  min_text_length: 3
+  max_text_length: 512
+  remove_urls: true
+  remove_mentions: true
+  remove_hashtag_symbol: true
+  remove_special_chars: true
+  remove_numbers: false
+  lowercase: true
+  remove_stopwords: true
+  lemmatize: true
+  language: "english"
+
+vectorization:
+  method: "tfidf"  # tfidf | count | embeddings
+  max_features: 10000
+  ngram_range: [1, 2]
+  min_df: 2
+  max_df: 0.95
+  sublinear_tf: true
+
+embeddings:
+  method: "word2vec"  # word2vec | glove
+  vector_size: 100
+  window: 5
+  min_count: 2
+  workers: 4
+  pretrained_path: null
+
+model:
+  name: "logistic_regression"  # logistic_regression | svm | random_forest | naive_bayes
+  hyperparameter_tuning: true
+  cv_folds: 5
+  scoring: "f1_weighted"
+  models:
+    logistic_regression:
+      C: [0.01, 0.1, 1, 10]
+      max_iter: [500, 1000]
+      solver: ["lbfgs"]
+      class_weight: ["balanced"]
+    svm:
+      C: [0.1, 1, 10]
+      class_weight: ["balanced"]
+      max_iter: [5000]
+    random_forest:
+      n_estimators: [100, 200, 300]
+      max_depth: [10, 20, null]
+      min_samples_split: [2, 5]
+      class_weight: ["balanced"]
+    naive_bayes:
+      alpha: [0.01, 0.1, 0.5, 1.0]
+
+training:
+  target_f1_score: 0.87
+  early_stopping: false
+  save_best_model: true
+
+artifacts:
+  model_dir: "artifacts/models"
+  vectorizer_dir: "artifacts/vectorizers"
+  reports_dir: "artifacts/reports"
+  plots_dir: "artifacts/plots"
+  logs_dir: "logs"
+
+mlflow:
+  tracking_uri: "mlruns"
+  experiment_name: "sentiment-analysis"
+  log_models: true
+  log_artifacts: true
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  title: "Sentiment Analysis API"
+  description: "Production-grade NLP Sentiment Analysis REST API"
+  version: "1.0.0"
+  cors_origins: ["*"]
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  file: "logs/app.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5

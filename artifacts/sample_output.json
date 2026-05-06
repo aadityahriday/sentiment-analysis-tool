@@ -1,0 +1,49 @@
+{
+  "sample_predictions": [
+    {
+      "input_text": "I absolutely love this product! Best purchase ever!",
+      "cleaned_text": "absolutely love product best purchase ever",
+      "sentiment": "positive",
+      "sentiment_label": "Positive",
+      "emoji": "😊",
+      "confidence": 0.9421,
+      "class_probabilities": {
+        "positive": 0.9421,
+        "negative": 0.0215,
+        "neutral": 0.0364
+      }
+    },
+    {
+      "input_text": "Terrible customer service! Never buying again!",
+      "cleaned_text": "terrible customer service never buying",
+      "sentiment": "negative",
+      "sentiment_label": "Negative",
+      "emoji": "😞",
+      "confidence": 0.9187,
+      "class_probabilities": {
+        "positive": 0.0298,
+        "negative": 0.9187,
+        "neutral": 0.0515
+      }
+    },
+    {
+      "input_text": "The meeting is scheduled for 3pm tomorrow",
+      "cleaned_text": "meeting scheduled pm tomorrow",
+      "sentiment": "neutral",
+      "sentiment_label": "Neutral",
+      "emoji": "😐",
+      "confidence": 0.8734,
+      "class_probabilities": {
+        "positive": 0.0612,
+        "negative": 0.0654,
+        "neutral": 0.8734
+      }
+    }
+  ],
+  "model_info": {
+    "model_name": "logistic_regression",
+    "vectorizer": "TF-IDF",
+    "n_features": 10000,
+    "classes": ["negative", "neutral", "positive"]
+  }
+}
